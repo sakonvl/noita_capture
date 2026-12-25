@@ -207,7 +207,9 @@ card if possible, reads it back for the replay and writes the MP4. The one in th
 
 How it all works inside, and how to run the tests: [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
-## Credits
+## License and credits
+
+noita_capture is free to use, change and share under the [MIT License](LICENSE). That covers this mod's own code, not FFmpeg or Noita's artwork.
 
 Noita, its artwork and its sounds belong to [Nolla Games](https://nollagames.com). The small enemy icons in the damage log are Noita's.
 FFmpeg is licensed under the GPL; see [licenses/ffmpeg.txt](licenses/ffmpeg.txt). This mod isn't made or endorsed by either.
