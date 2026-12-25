@@ -1,6 +1,7 @@
 -- For trying the mod by hand (copy to out/selftest.lua): a medium fight around the player that never ends.
 -- N: 20 nukes one after the other while the game crawls. B: fight off/on. Env NCT_AUTO=1: presses N by itself and ends (checks this script).
 local cap = ...
+cap.cap_show(63)                                                   -- every kind of hitbox data, whatever the settings say
 if os.getenv("NCT_TRACKS") == "0" then cap.cap_tracks(0) end
 local FOES = { "bat", "shotgunner", "miner", "slimeshooter", "firemage", "zombie", "rat" }
 local SHOTS = { "light_bullet", "bubbleshot", "light_bullet_blue", "spitter" }

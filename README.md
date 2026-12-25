@@ -1,7 +1,7 @@
 # noita_capture
 
 **An instant replay for Noita.** The last 24 seconds of your run are always in memory. Press **F5** and watch them inside the game, with
-hitboxes, names, projectile trails and a log of who dealt how much damage and when. Zoom in, let the camera follow the shot that got you,
+a log of who dealt how much damage and when, and hitboxes, names and projectile trails if you want them. Zoom in, let the camera follow the shot that got you,
 and export the clip as an MP4.
 
 ![The replay menu with the damage log](docs/images/replay.png)
@@ -63,7 +63,13 @@ This also means that a replay can be shorter than the time you spent looking at 
 
 Green is Mina, red is enemies and their shots, and each projectile says who fired it. The hitboxes are recorded with every frame, so they fit the
 picture exactly, including during screen shake. They are only drawn in the replay, never over your game.
-*Toggle Hitbox Data* switches each kind on or off: entity hitboxes, entity labels, enemy projectile hitboxes, player projectile hitboxes, projectile labels and projectile trails.
+
+**Everything is off at first**, so a replay opens as the plain picture. *Toggle Hitbox Data* switches each kind on or off while you watch:
+
+![The Hitbox Data panel](docs/images/toggles.png)
+
+To have some of them on every time you open the replay menu, choose them in the [settings](#settings). They are always recorded, so you can
+switch them on for something that has already happened.
 
 ### Damage log
 
@@ -85,7 +91,7 @@ mouse wheel over the replay. It zooms up to 12x and keeps the pixels sharp.
 | Mina | Mina |
 | Mina's Projectiles | one shot after the other, with Mina in between |
 | Mina, then Projectile | Mina, then her last shot, staying a moment with what it hit |
-| Enemy | the enemy you click on in the replay (its hitbox turns yellow) |
+| Enemy | the enemy you click on in the replay (it gets a yellow box) |
 | Enemy, then Projectile | that enemy, then its last shot |
 
 ### Slow motion
@@ -122,6 +128,7 @@ You can also record without a limit: **F10** starts and stops a recording to a f
 | Separate audio tracks | On | Records projectiles, enemies, environment and music as tracks of their own |
 | Smooth slow motion | Off | Calculates the pictures in between at 25, 50 and 75% (experimental) |
 | Start automatically | On | Starts the buffer when a world is loaded. Otherwise press F6 |
+| Shown when a replay opens | all Off | Six switches for what is on each time you open the replay menu: entity hitboxes, entity labels, enemy projectile hitboxes, player projectile hitboxes, projectile labels, projectile trails |
 | Folder | `mods/noita_capture/out/clips` | Where videos go. *Choose* and *Open* work in the pause menu during a run, not in the main menu |
 | One folder per run | Off | Puts a run's videos in their own folder once there are at least two |
 | Clip name | `Noita_Replay_$MM-DD-YY$_($SEED$)` | File name of exported clips, with the flags below |

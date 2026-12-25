@@ -1,5 +1,6 @@
 -- In-game test (copy this folder's files to out/): markers with a sprite inside a hitbox, a flying player, real enemies, hits.
 local cap = ...
+cap.cap_show(63)                                                   -- every kind of hitbox data, whatever the settings say
 local F5, F9, F10, E, ENTER, ESC, SPACE = 62, 66, 67, 8, 40, 41, 44
 local P = "mods/noita_capture/out/"
 if os.getenv("NCT_ZOOM") == "1" then ModMagicNumbersFileAdd(P .. "magic.xml") end

@@ -188,6 +188,15 @@ void dec_seek(Dec *d, LONG from, LONG end, LONG loop_a)
     }
 }
 
+/* a jump to one frame while paused: from here on the frames around it are kept, not those around the picture on screen */
+void dec_goto(Dec *d, LONG f)
+{
+    EnterCriticalSection(&d->cs);
+    d->head = f;
+    LeaveCriticalSection(&d->cs);
+    dec_seek(d, f, f + 1, -1);
+}
+
 /* nothing that was asked for is still on its way */
 int dec_idle(Dec *d) { return d->cur < 0 && d->fh - d->ft <= TAIL; }
 

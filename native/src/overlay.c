@@ -2,7 +2,8 @@
  * nothing of this runs while you play. Sizes are in the game's GUI units (1/360 of the picture's height). */
 #include "nc.h"
 
-int g_cat[CAT_N] = { 1, 1, 1, 1, 1, 1 };
+int g_cat[CAT_N], g_show = (1 << CAT_N) - 1;
+void cat_reset(void) { int i; for (i = 0; i < CAT_N; i++) g_cat[i] = g_show >> i & 1; }
 const char *const g_cat_name[CAT_N] = { "Entity Hitboxes", "Entity Labels", "Enemy Projectile Hitboxes", "Player Projectile Hitboxes", "Projectile Labels", "Projectile Trails" };
 float g_dim = 1.0f;
 
@@ -335,7 +336,7 @@ void overlay_draw(LONG idx, float frac, float x, float y, float w, float h)
         NcBox point = { e->x - 1.5f, e->y - 1.5f, e->x + 1.5f, e->y + 1.5f };    /* a projectile without a hitbox: a marker at its position */
         t->e = e; t->b = b; t->count = 1; t->over = 0; t->x0 = t->y0 = 1e9f; t->x1 = t->y1 = -1e9f;
         if (!e->nbox && !proj) continue;
-        if (g_marked && e->eid == g_marked) b_color(1, 1, 0.2f, 1); else color(e->kind, 1.0f);
+        if (g_marked && e->eid == g_marked) { b_color(1, 1, 0.2f, 1); on = 1; } else color(e->kind, 1.0f);
         for (k = 0; k < (e->nbox ? e->nbox : 1); k++) {
             const NcBox *q = e->nbox ? &b[k] : &point;
             float x0 = VX(&v, q->x0), y0 = VY(&v, q->y0), x1 = VX(&v, q->x1), y1 = VY(&v, q->y1);

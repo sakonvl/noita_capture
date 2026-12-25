@@ -151,6 +151,55 @@ mod_settings = {
 		},
 	},
 	{
+		category_id = "show",
+		ui_name = "SHOWN WHEN A REPLAY OPENS",
+		ui_description = "What is switched on each time you open the replay menu.\nToggle Hitbox Data in the menu changes it until you close the menu.",
+		settings = {
+			{
+				id = "show_entity_box",
+				ui_name = "Entity hitboxes",
+				ui_description = "Boxes around Mina and enemies.",
+				value_default = false,
+				scope = MOD_SETTING_SCOPE_RUNTIME,
+			},
+			{
+				id = "show_entity_label",
+				ui_name = "Entity labels",
+				ui_description = "Names of Mina and enemies.",
+				value_default = false,
+				scope = MOD_SETTING_SCOPE_RUNTIME,
+			},
+			{
+				id = "show_enemy_proj_box",
+				ui_name = "Enemy projectile hitboxes",
+				ui_description = "Boxes around what enemies shoot.",
+				value_default = false,
+				scope = MOD_SETTING_SCOPE_RUNTIME,
+			},
+			{
+				id = "show_player_proj_box",
+				ui_name = "Player projectile hitboxes",
+				ui_description = "Boxes around what you shoot.",
+				value_default = false,
+				scope = MOD_SETTING_SCOPE_RUNTIME,
+			},
+			{
+				id = "show_proj_label",
+				ui_name = "Projectile labels",
+				ui_description = "Names of projectiles and who fired them.",
+				value_default = false,
+				scope = MOD_SETTING_SCOPE_RUNTIME,
+			},
+			{
+				id = "show_trail",
+				ui_name = "Projectile trails",
+				ui_description = "The path each projectile took.",
+				value_default = false,
+				scope = MOD_SETTING_SCOPE_RUNTIME,
+			},
+		},
+	},
+	{
 		category_id = "files",
 		ui_name = "SAVED VIDEOS",
 		settings = {

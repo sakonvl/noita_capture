@@ -316,6 +316,7 @@ void editor_run(void *win)
         if (t) glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, THUMB_W, THUMB_H, GL_BGRA, GL_UNSIGNED_BYTE, t);
         else { static uint8_t grey[THUMB_W * THUMB_H * 4]; memset(grey, 40, sizeof grey); glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, THUMB_W, THUMB_H, GL_BGRA, GL_UNSIGNED_BYTE, grey); }
     }
+    cat_reset();
     memset(&dec, 0, sizeof dec);
     cur = want = -1; paused = muted = stepping = 0; speed = 1.0; a_f = -1; frac = 0.0f; t_mid = 0; next_f = -1;
     sm_avg = 0.0;
@@ -464,7 +465,7 @@ void editor_run(void *win)
                 damage_panel(S, first, last, cur < 0 ? la : cur, confirm ? -1e4f : mx, my, click, &j);
                 if (j >= 0) {
                     if (j < la || j >= lb) { la = first; lb = last + 1; sel = c0; end = -1; }
-                    if (paused) { stepping = 1; snd_stop(); dec_seek(&dec, j, j + 1, -1); want = j; }
+                    if (paused) { stepping = 1; snd_stop(); dec_goto(&dec, j); want = j; }
                     else play_from(j);
                 }
             }

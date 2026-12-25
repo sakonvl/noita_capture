@@ -1,6 +1,7 @@
 -- Stress test (copy to out/selftest.lua): crowds of enemies and projectiles, recorder off and on in turn at every level.
 local ffi = require("ffi")
 local cap = ...
+cap.cap_show(63)                                                   -- every kind of hitbox data, whatever the settings say
 local F5, F9, E, ENTER, ESC, TAB = 62, 66, 8, 40, 41, 43
 local FOES = { "bat", "shotgunner", "miner", "slimeshooter", "firemage", "zombie", "rat" }
 local SHOTS = { "light_bullet", "bubbleshot", "light_bullet_blue", "spitter" }      -- nothing that leaves a physics body behind

@@ -306,6 +306,7 @@ EXPORT void cap_file_name(const char *pattern) { name_set(pattern); }
 EXPORT void cap_run(const char *id) { folder_run(id); }
 EXPORT void cap_by_run(int on) { folder_by_run(on); }
 EXPORT void cap_smooth(int on) { g_smooth = on; }
+EXPORT void cap_show(int bits) { g_show = bits; }
 EXPORT void cap_folder(int choose) { folder_ask(choose); }
 EXPORT const char *cap_folder_picked(void) { return folder_picked(); }
 EXPORT void cap_buffer(int on) { rec_want(on); }

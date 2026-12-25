@@ -260,6 +260,7 @@ typedef struct Dec {
 int   dec_open(Dec *d, int w, int h, int slots, int one_shot);
 void  dec_close(Dec *d);
 void  dec_seek(Dec *d, LONG from, LONG end, LONG loop_a);
+void  dec_goto(Dec *d, LONG f);
 int   dec_upload(Dec *d, LONG idx, GLuint tex);                  /* 1 = frame idx is in the texture now and is the frame on screen */
 int   dec_step(Dec *d, LONG idx, GLuint tex);                    /* the same for a step to a frame beside the one on screen */
 int   dec_peek(Dec *d, LONG idx, GLuint tex);                    /* the same for a frame that is only looked at */
@@ -268,7 +269,8 @@ int    dec_idle(Dec *d);
 
 /* ---- overlay.c ---- */
 enum { CAT_ENTITY, CAT_ENTITY_LABEL, CAT_PROJ_ENEMY, CAT_PROJ_PLAYER, CAT_PROJ_LABEL, CAT_TRAIL, CAT_N };
-extern int g_cat[CAT_N];
+extern int g_cat[CAT_N], g_show;                                /* what is drawn now; the settings, one bit each: what a replay starts with */
+void cat_reset(void);
 extern const char *const g_cat_name[CAT_N];
 extern float g_dim;                                              /* brightness of the interface */
 void  font_size(const char *s, float u, float *w, float *h);

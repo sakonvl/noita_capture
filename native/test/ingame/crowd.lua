@@ -2,6 +2,7 @@
 -- Then a replay is exported with only the entity and enemy projectile boxes on; test/ingame/marks.c compares outlines with sprites in it.
 local ffi = require("ffi")
 local cap = ...
+cap.cap_show(63)                                                   -- every kind of hitbox data, whatever the settings say
 local P = "mods/noita_capture/out/"
 if os.getenv("NCT_ZOOM") == "1" then ModMagicNumbersFileAdd(P .. "magic.xml") end
 local F5, F9, E, ENTER, ESC, TAB = 62, 66, 8, 40, 41, 43

@@ -13,6 +13,7 @@ void        cap_file_name(const char *pattern);
 void        cap_run(const char *id);
 void        cap_by_run(int on);
 void        cap_smooth(int on);
+void        cap_show(int bits);
 void        cap_folder(int choose);
 const char *cap_folder_picked(void);
 void        cap_buffer(int on);
@@ -60,12 +61,17 @@ local function load_font()
 	end
 end
 
+local SHOW = { "entity_box", "entity_label", "enemy_proj_box", "player_proj_box", "proj_label", "trail" }     -- the order of CAT_* in nc.h
+
 local function apply_settings()
 	if not cap then return end
 	cap.cap_mode(tostring(ModSettingGet("noita_capture.output") or "1080p60"))
 	cap.cap_tracks(ModSettingGet("noita_capture.tracks") ~= false and 1 or 0)
 	cap.cap_save_dir(tostring(ModSettingGet("noita_capture.save_dir") or ""))
 	cap.cap_smooth(ModSettingGet("noita_capture.smooth") == true and 1 or 0)
+	local show = 0
+	for i, id in ipairs(SHOW) do if ModSettingGet("noita_capture.show_" .. id) == true then show = show + 2 ^ (i - 1) end end
+	cap.cap_show(show)
 	cap.cap_by_run(ModSettingGet("noita_capture.by_run") == true and 1 or 0)
 	cap.cap_file_name(tostring(ModSettingGet("noita_capture.file_name") or ""))
 end
