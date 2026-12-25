@@ -1,0 +1,5 @@
+<Entity name="marker_magenta" tags="enemy">
+  <SpriteComponent image_file="mods/noita_capture/out/magenta.png" offset_x="8" offset_y="8" emissive="1" z_index="-500"></SpriteComponent>
+  <HitboxComponent aabb_min_x="-12" aabb_max_x="12" aabb_min_y="-12" aabb_max_y="12"></HitboxComponent>
+  <LuaComponent script_source_file="mods/noita_capture/out/move.lua" execute_every_n_frame="1"></LuaComponent>
+</Entity>

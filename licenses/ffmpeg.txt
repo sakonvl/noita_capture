@@ -1,0 +1,6 @@
+ffmpeg.exe in the release zip is FFmpeg 7.1.1, "essentials" build by Gyan Doshi (www.gyan.dev), unmodified.
+It is a separate program. noita_capture starts it and exchanges pictures and sound with it.
+
+License:      GNU General Public License, version 3 (GPL-3.0.txt)
+Build:        https://github.com/GyanD/codexffmpeg/releases/tag/7.1.1
+Source code:  https://github.com/FFmpeg/FFmpeg/tree/n7.1.1 and https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz

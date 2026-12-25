@@ -1,0 +1,6 @@
+<Mod
+  name="noita_capture"
+  description="Replay buffer with hitboxes, damage log and MP4 export (native helper DLL)"
+  request_no_api_restrictions="1"
+  >
+</Mod>
